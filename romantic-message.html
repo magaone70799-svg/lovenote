@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#190d1b">
+<title>Для тебя ❤️</title>
+<style>
+*{box-sizing:border-box} :root{--pink:#ff789b;--cream:#fff0eb} body{margin:0;min-height:100vh;overflow:hidden;display:grid;place-items:center;padding:24px;color:var(--cream);font-family:Georgia,"Times New Roman",serif;background:radial-gradient(ellipse at 50% 44%,#65223f 0,#35172d 37%,#190d1b 77%)}
+.glow{position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle at 50% 42%,#ff789b1b,transparent 30%);animation:breathe 4s ease-in-out infinite alternate}@keyframes breathe{to{opacity:.45;transform:scale(1.13)}}
+.scene{position:relative;text-align:center;width:min(100%,650px);z-index:1}.eyebrow{font:600 11px/1.2 system-ui,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#ffc6d1;opacity:.8}.heart-wrap{height:clamp(170px,35vw,245px);display:grid;place-items:center;margin:15px 0 8px;position:relative}.heart{font-size:clamp(128px,30vw,205px);line-height:1;color:#ff557f;text-shadow:0 0 24px #ff4d7b80,0 0 85px #fa4b7866;animation:beat 1.55s ease-in-out infinite;filter:drop-shadow(0 10px 24px #0005)}@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.1)}30%{transform:scale(1)}45%{transform:scale(1.06)}}
+h1{font-size:clamp(36px,9vw,66px);font-weight:400;line-height:1.04;letter-spacing:-.04em;margin:12px 0 13px;text-shadow:0 2px 24px #ff789b38}h1 span{display:block;color:#ff9cb2;font-style:italic}.subtitle{font-size:clamp(16px,4vw,20px);color:#eac8d0;margin:0 auto 29px}.music{min-height:48px;padding:13px 22px;border:1px solid #ffb1c455;border-radius:999px;color:#fff4f4;background:#ffffff0b;font:600 13px system-ui,sans-serif;letter-spacing:.025em;cursor:pointer;transition:background .2s,transform .2s}.music:hover{background:#ff789b24;transform:translateY(-2px)}.music.playing{border-color:#ffb1c4aa}.hint{margin-top:13px;font:12px system-ui,sans-serif;color:#d3abb7a8}.float{position:fixed;bottom:-30px;color:#ff8aa277;animation:rise linear forwards;pointer-events:none}@keyframes rise{to{transform:translateY(-110vh) rotate(28deg);opacity:0}}
+.reveal{animation:appear 1.1s ease both}@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body><div class="glow"></div><main class="scene"><section id="welcome"><div class="eyebrow">для тебя</div><h1 style="margin:34px 0 26px">Привет,</h1><button class="music" id="open" type="button">Нажми на меня ♥</button></section><section id="message" hidden><div class="eyebrow">кое-что важное</div><div class="heart-wrap"><div class="heart" aria-hidden="true">♥</div></div><h1>Я люблю <span>тебя</span></h1><p class="subtitle">И очень рад, что ты есть в моей жизни.</p><button class="music" id="music" type="button">♫ &nbsp; Выключить музыку</button><div class="hint">Тихая мелодия играет для тебя</div></section></main>
+<script>
+(()=>{let ctx,master,timer,step=0;
+function note(freq,start,dur,vol,wave='sine'){const o=ctx.createOscillator(),g=ctx.createGain();o.type=wave;o.frequency.value=freq;g.gain.setValueAtTime(.0001,start);g.gain.exponentialRampToValueAtTime(vol,start+.08);g.gain.exponentialRampToValueAtTime(.0001,start+dur);o.connect(g);g.connect(master);o.start(start);o.stop(start+dur+.03)}
+function phrase(){const chords=[[261.63,329.63,392],[220,261.63,329.63],[174.61,220,261.63],[196,246.94,293.66]];const chord=chords[step%4],now=ctx.currentTime;chord.forEach(f=>note(f,now,3.8,.012));const melody=[[523.25,392,440,523.25],[493.88,392,329.63,392],[440,349.23,329.63,261.63],[392,329.63,293.66,392]][step%4];melody.forEach((f,i)=>note(f,now+i*.78,1.05,.035));step++}
+async function beginMusic(){if(!ctx){ctx=new(window.AudioContext||window.webkitAudioContext)();master=ctx.createGain();master.gain.value=.42;master.connect(ctx.destination)}if(ctx.state==='suspended')await ctx.resume();if(!timer){phrase();timer=setInterval(phrase,3200)}}
+document.querySelector('#open').addEventListener('click',async()=>{await beginMusic();document.querySelector('#welcome').hidden=true;const reveal=document.querySelector('#message');reveal.hidden=false;reveal.classList.add('reveal')});
+document.querySelector('#music').addEventListener('click',async()=>{if(timer){clearInterval(timer);timer=null;document.querySelector('#music').innerHTML='♫ &nbsp; Включить музыку'}else{await beginMusic();document.querySelector('#music').innerHTML='♫ &nbsp; Выключить музыку'}});
+function floatHeart(){const el=document.createElement('span');el.className='float';el.textContent=Math.random()>.35?'♥':'♡';el.style.left=(Math.random()*100)+'vw';el.style.fontSize=(12+Math.random()*22)+'px';el.style.animationDuration=(8+Math.random()*8)+'s';document.body.appendChild(el);setTimeout(()=>el.remove(),17000)}setInterval(floatHeart,850);
+})();
+</script></body></html>
