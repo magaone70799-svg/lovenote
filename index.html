@@ -33,8 +33,8 @@ main{position:relative;z-index:1;width:min(100%,680px);text-align:center}
 .heart-button{display:block;position:relative;width:min(88%,365px);aspect-ratio:1.13;margin:12px auto 4px;padding:0;border:0;background:none;color:inherit;cursor:pointer;filter:drop-shadow(0 12px 24px #e6356555);transition:filter .2s}
 .heart-button:hover{filter:drop-shadow(0 12px 28px #ff668599)}
 .heart-button:focus-visible,.music:focus-visible{outline:3px solid #fff;outline-offset:5px;border-radius:16px}
-.heart-shape{width:100%;height:100%;overflow:visible;animation:beat 1.7s ease-in-out infinite}
-.heart-name{position:absolute;inset:0;display:grid;place-items:center;padding-bottom:10%;font-size:clamp(38px,10vw,67px);font-style:italic;letter-spacing:-.04em;color:#fff4ed;text-shadow:0 2px 12px #a51c4a77}
+.heart-shape{width:100%;height:100%;overflow:visible;animation:beat 2.4s ease-in-out infinite}
+.heart-name{position:absolute;inset:0;display:grid;place-items:center;padding-top:23%;font-size:clamp(36px,9vw,62px);font-style:italic;letter-spacing:-.04em;color:#fff4ed;text-shadow:0 2px 12px #a51c4a77}
 @keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.045)}30%{transform:scale(1)}45%{transform:scale(1.025)}}
 .prompt{margin:9px 0 0;padding:4px 12px;border:0;background:none;font-family:inherit;font-size:clamp(20px,5vw,29px);font-style:italic;color:#ffd3df;cursor:pointer}
 .prompt:focus-visible{outline:2px solid #fff;outline-offset:3px;border-radius:8px}
@@ -114,24 +114,31 @@ h1 span{color:#ff9cb2;font-style:italic}
  <section id="welcome" class="welcome">
   <div class="holiday">С Новым годом</div>
   <div class="eyebrow">Привет</div>
-  <button id="open" class="heart-button" type="button" aria-label="Нажми на меня, Алина">
+  <button id="open" class="heart-button" type="button" aria-label="Открыть подарок для Алины">
    <svg class="heart-shape" viewBox="0 0 360 320" aria-hidden="true">
     <defs>
      <linearGradient id="heartFill" x1="0" y1="0" x2=".85" y2="1"><stop stop-color="#ff99b2"/><stop offset=".5" stop-color="#fa527f"/><stop offset="1" stop-color="#bd285c"/></linearGradient>
      <linearGradient id="shine" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".34"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
     </defs>
-    <path d="M180 300 C154 275 12 183 12 89 C12 19 91 -8 143 32 C161 45 173 61 180 78 C187 61 199 45 217 32 C269 -8 348 19 348 89 C348 183 206 275 180 300Z" fill="url(#heartFill)" stroke="#ff9cb5" stroke-width="2"/>
-    <path d="M29 88 C29 32 91 13 137 45 C158 60 172 83 180 103 C141 72 77 71 29 111Z" fill="url(#shine)"/>
-    <path d="M38 77 Q54 37 94 39" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="5" stroke-linecap="round"/>
+    <path d="M35 119 H325 V280 Q325 294 311 294 H49 Q35 294 35 280Z" fill="url(#heartFill)" stroke="#ff9cb5" stroke-width="2"/>
+    <path d="M154 119 H206 V294 H154Z" fill="#f3bd65"/>
+    <path d="M158 119 H170 V294 H158Z" fill="#ffe1a0" opacity=".65"/>
+    <rect x="22" y="95" width="316" height="43" rx="8" fill="#fa648a" stroke="#ff9cb5" stroke-width="2"/>
+    <path d="M154 95 H206 V138 H154Z" fill="#f3bd65"/>
+    <g fill="none" stroke="#ffd889" stroke-width="13" stroke-linejoin="round" stroke-linecap="round">
+     <path d="M180 94 C129 93 76 75 82 40 C90 2 151 36 180 94Z"/>
+     <path d="M180 94 C231 93 284 75 278 40 C270 2 209 36 180 94Z"/>
+    </g>
+    <ellipse cx="180" cy="94" rx="18" ry="13" fill="#ffe2a0"/>
    </svg>
    <span class="heart-name">Алина</span>
   </button>
-  <button class="prompt" id="prompt" type="button">Нажми на меня ♥</button>
+  <button class="prompt" id="prompt" type="button">Нажми на подарок 🎁</button>
  </section>
  <section id="message" hidden>
   <div class="eyebrow">Для тебя, Алина</div>
-  <h1>Алина, <span>я люблю тебя</span></h1>
-  <p class="subtitle">С Новым годом! Пусть он принесёт нам ещё больше счастливых моментов.</p>
+  <h1>Алина, <span>С Новым годом!</span></h1>
+  <p class="subtitle">Пусть новый год принесёт нам ещё больше счастливых моментов.</p>
   <button class="music" id="music" type="button">♫ &nbsp; Выключить музыку</button>
  </section>
  <figure class="friends" aria-label="Байкальская нерпа хлопает себя по животику между флагами Бурятии и Дагестана">
