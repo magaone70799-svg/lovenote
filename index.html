@@ -30,12 +30,11 @@ body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center
 @keyframes breathe{to{opacity:.45}}
 main{position:relative;z-index:1;width:min(100%,680px);text-align:center}
 .eyebrow{font:600 11px/1.3 system-ui,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:#ffc2d1}
-.heart-button{display:block;position:relative;width:min(88%,365px);aspect-ratio:1.13;margin:12px auto 4px;padding:0;border:0;background:none;color:inherit;cursor:pointer;filter:drop-shadow(0 12px 24px #e6356555);transition:filter .2s}
-.heart-button:hover{filter:drop-shadow(0 12px 28px #ff668599)}
-.heart-button:focus-visible,.music:focus-visible{outline:3px solid #fff;outline-offset:5px;border-radius:16px}
-.heart-shape{width:100%;height:100%;overflow:visible;animation:beat 2.4s ease-in-out infinite}
-.heart-name{position:absolute;inset:0;display:grid;place-items:center;padding-top:23%;font-size:clamp(36px,9vw,62px);font-style:italic;letter-spacing:-.04em;color:#fff4ed;text-shadow:0 2px 12px #a51c4a77}
-@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.045)}30%{transform:scale(1)}45%{transform:scale(1.025)}}
+.gift-button{display:block;position:relative;width:min(88%,365px);aspect-ratio:1.13;margin:12px auto 4px;padding:0;border:0;background:none;color:inherit;cursor:pointer;filter:drop-shadow(0 12px 24px #e6356555);transition:filter .2s}
+.gift-button:hover{filter:drop-shadow(0 12px 28px #ff668599)}
+.gift-button:focus-visible,.music:focus-visible{outline:3px solid #fff;outline-offset:5px;border-radius:16px}
+.gift-art{width:100%;height:100%;overflow:visible;animation:beat 2.4s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 .prompt{margin:9px 0 0;padding:4px 12px;border:0;background:none;font-family:inherit;font-size:clamp(20px,5vw,29px);font-style:italic;color:#ffd3df;cursor:pointer}
 .prompt:focus-visible{outline:2px solid #fff;outline-offset:3px;border-radius:8px}
 .welcome{animation:appear .7s ease both}
@@ -61,8 +60,9 @@ h1 span{color:#ff9cb2;font-style:italic}
 .float{position:fixed;bottom:-35px;color:#ff8aa25c;animation:rise linear forwards;pointer-events:none}
 @keyframes rise{to{transform:translateY(-110vh) rotate(28deg);opacity:0}}
 [hidden]{display:none!important}
-@media(max-height:700px) and (min-width:550px){.heart-button{width:280px}.friends{max-width:490px}}
+@media(max-height:700px) and (min-width:550px){.gift-button{width:280px}.friends{max-width:490px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}.float{display:none}}
+.map-credit{font:10px system-ui,sans-serif;color:#b9aebf;margin:3px 0 0}.landscapes{margin:18px auto 0}.gift-button{filter:drop-shadow(0 10px 24px #d13d7355)}
 </style>
 </head>
 <body>
@@ -117,24 +117,37 @@ h1 span{color:#ff9cb2;font-style:italic}
  <section id="welcome" class="welcome">
   <div class="holiday">С Новым годом</div>
   <div class="eyebrow">Привет</div>
-  <button id="open" class="heart-button" type="button" aria-label="Открыть подарок для Алины">
-   <svg class="heart-shape" viewBox="0 0 360 320" aria-hidden="true">
+  <button id="open" class="gift-button" type="button" aria-label="Открыть подарок">
+   <svg class="gift-art" viewBox="0 0 360 320" aria-hidden="true">
     <defs>
-     <linearGradient id="heartFill" x1="0" y1="0" x2=".85" y2="1"><stop stop-color="#ff99b2"/><stop offset=".5" stop-color="#fa527f"/><stop offset="1" stop-color="#bd285c"/></linearGradient>
-     <linearGradient id="shine" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".34"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+     <linearGradient id="boxFront" x2="1" y2="1"><stop stop-color="#f16b91"/><stop offset=".48" stop-color="#c62f65"/><stop offset="1" stop-color="#861d49"/></linearGradient>
+     <linearGradient id="boxSide" x2="1" y2="1"><stop stop-color="#b92a5b"/><stop offset="1" stop-color="#641e47"/></linearGradient>
+     <linearGradient id="lid" x2=".8" y2="1"><stop stop-color="#ffacc0"/><stop offset=".5" stop-color="#ed5984"/><stop offset="1" stop-color="#bd3264"/></linearGradient>
+     <linearGradient id="goldRibbon" x2="1" y2=".3"><stop stop-color="#a96b2c"/><stop offset=".19" stop-color="#edaf57"/><stop offset=".44" stop-color="#ffe4a0"/><stop offset=".7" stop-color="#eeb562"/><stop offset="1" stop-color="#a96c31"/></linearGradient>
+     <linearGradient id="bowGold" x2=".6" y2="1"><stop stop-color="#fff0bc"/><stop offset=".36" stop-color="#f3bf6b"/><stop offset=".7" stop-color="#b67a37"/><stop offset="1" stop-color="#ffe1a0"/></linearGradient>
+     <pattern id="boxPattern" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M12 8 l1.4 3.6 3.6 1.4 -3.6 1.4 -1.4 3.6 -1.4 -3.6 -3.6 -1.4 3.6 -1.4Z" fill="#ffd7a3" opacity=".22"/></pattern>
+     <radialGradient id="giftHalo"><stop stop-color="#ffb5a2" stop-opacity=".28"/><stop offset="1" stop-color="#ffb5a2" stop-opacity="0"/></radialGradient>
     </defs>
-    <path d="M35 119 H325 V280 Q325 294 311 294 H49 Q35 294 35 280Z" fill="url(#heartFill)" stroke="#ff9cb5" stroke-width="2"/>
-    <path d="M154 119 H206 V294 H154Z" fill="#f3bd65"/>
-    <path d="M158 119 H170 V294 H158Z" fill="#ffe1a0" opacity=".65"/>
-    <rect x="22" y="95" width="316" height="43" rx="8" fill="#fa648a" stroke="#ff9cb5" stroke-width="2"/>
-    <path d="M154 95 H206 V138 H154Z" fill="#f3bd65"/>
-    <g fill="none" stroke="#ffd889" stroke-width="13" stroke-linejoin="round" stroke-linecap="round">
-     <path d="M180 94 C129 93 76 75 82 40 C90 2 151 36 180 94Z"/>
-     <path d="M180 94 C231 93 284 75 278 40 C270 2 209 36 180 94Z"/>
-    </g>
-    <ellipse cx="180" cy="94" rx="18" ry="13" fill="#ffe2a0"/>
+    <ellipse cx="180" cy="170" rx="176" ry="145" fill="url(#giftHalo)"/>
+    <ellipse cx="182" cy="293" rx="133" ry="13" fill="#080d22" opacity=".36"/>
+    <path d="M42 129 L252 150 252 278 Q250 288 239 286 L52 263 Q42 261 42 251Z" fill="url(#boxFront)" stroke="#fa82a4" stroke-width="1.5"/>
+    <path d="M42 129 L252 150 252 278 Q250 288 239 286 L52 263 Q42 261 42 251Z" fill="url(#boxPattern)"/>
+    <path d="M252 150 L317 115 317 246 Q317 254 310 258 L252 282Z" fill="url(#boxSide)" stroke="#d74778" stroke-width="1.5"/>
+    <path d="M120 138 L154 141 154 275 120 270Z" fill="url(#goldRibbon)"/>
+    <path d="M39 112 L104 81 320 100 252 136Z" fill="url(#lid)" stroke="#ff9bb5" stroke-width="1.5"/>
+    <path d="M39 112 L252 136 252 159 39 135Z" fill="url(#lid)" stroke="#ff9bb5" stroke-width="1.5"/>
+    <path d="M252 136 L320 100 320 123 252 159Z" fill="url(#boxSide)" stroke="#dc5d88" stroke-width="1.5"/>
+    <path d="M109 120 L175 88 209 91 143 124 143 147 109 143Z" fill="url(#goldRibbon)"/>
+    <path d="M143 124 L209 91 242 94 176 128 176 151 143 147Z" fill="url(#goldRibbon)" opacity=".9"/>
+    <path d="M164 95 C132 100 84 78 77 48 C71 20 100 13 121 32 C139 48 152 74 164 95Z" fill="url(#bowGold)" stroke="#f4cb83" stroke-width="1.5"/>
+    <path d="M157 88 C127 73 96 61 91 42 C86 27 102 28 116 40 C135 56 149 77 157 88Z" fill="#a96c36"/>
+    <path d="M166 94 C173 56 195 24 226 23 C257 23 263 49 242 66 C222 82 190 90 166 94Z" fill="url(#bowGold)" stroke="#f4cb83" stroke-width="1.5"/>
+    <path d="M177 85 C191 60 207 37 227 35 C247 33 249 46 236 58 C223 70 199 79 177 85Z" fill="#a96c36"/>
+    <path d="M158 92 Q143 98 133 119 L116 108 112 119 Q119 93 151 85Z" fill="url(#goldRibbon)"/>
+    <path d="M171 92 Q188 91 204 107 L195 107 195 119 Q178 106 162 99Z" fill="url(#goldRibbon)"/>
+    <ellipse cx="164" cy="93" rx="15" ry="10" transform="rotate(-12 164 93)" fill="url(#bowGold)" stroke="#ffe0a0"/>
+    <g fill="#ffe4a6"><path d="M48 54 l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2Z"/><path d="M296 57 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2Z"/><circle cx="61" cy="88" r="2"/><circle cx="279" cy="37" r="2"/></g>
    </svg>
-   <span class="heart-name">Алина</span>
   </button>
   <button class="prompt" id="prompt" type="button">Нажми на подарок 🎁</button>
  </section>
@@ -144,49 +157,28 @@ h1 span{color:#ff9cb2;font-style:italic}
   <p class="subtitle">Пусть новый год принесёт нам ещё больше счастливых моментов.</p>
   <button class="music" id="music" type="button">♫ &nbsp; Выключить музыку</button>
  </section>
+ <div id="after" hidden>
  <div class="landscapes">
-  <svg viewBox="0 0 720 168" role="img" aria-label="Пейзажи Байкала и Каспийского моря">
+  <svg viewBox="0 0 720 198" role="img" aria-label="Вид сверху на Байкал и Каспийское море">
    <defs>
-    <linearGradient id="baikalSky" x2="0" y2="1"><stop stop-color="#647eb0"/><stop offset="1" stop-color="#f8c7bb"/></linearGradient>
-    <linearGradient id="baikalWater" x2=".15" y2="1"><stop stop-color="#73b9d1"/><stop offset="1" stop-color="#245a8b"/></linearGradient>
-    <linearGradient id="caspianSky" x2="0" y2="1"><stop stop-color="#8e86ac"/><stop offset="1" stop-color="#ffc995"/></linearGradient>
-    <linearGradient id="caspianWater" x2="0" y2="1"><stop stop-color="#75c5cb"/><stop offset="1" stop-color="#267492"/></linearGradient>
-    <clipPath id="baikalClip"><rect x="17" y="5" width="228" height="130" rx="14"/></clipPath>
-    <clipPath id="caspianClip"><rect x="475" y="5" width="228" height="130" rx="14"/></clipPath>
-    <g id="pine"><path d="M0 0 L-8 15 H-4 L-12 27 H-6 L-15 39 H-2 V44 H2 V39 H15 L6 27 H12 L4 15 H8Z" fill="#225c5c"/></g>
+    <linearGradient id="mapLand" x2="1" y2="1"><stop stop-color="#476b65"/><stop offset="1" stop-color="#293e45"/></linearGradient>
+    <linearGradient id="mapWater" x2="1" y2="1"><stop stop-color="#84dfeb"/><stop offset=".48" stop-color="#318fae"/><stop offset="1" stop-color="#235c91"/></linearGradient>
+    <pattern id="mapGrid" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M18 0H0V18" fill="none" stroke="#d7e8d0" stroke-opacity=".16" stroke-width=".8"/></pattern>
    </defs>
-   <g clip-path="url(#baikalClip)">
-    <rect x="17" y="5" width="228" height="130" fill="url(#baikalSky)"/>
-    <circle cx="203" cy="33" r="13" fill="#ffe4ba" opacity=".8"/>
-    <path d="M5 83 L40 45 63 58 99 23 126 47 153 30 194 65 218 46 259 81Z" fill="#596b91"/>
-    <path d="M40 45 L50 50 63 58 75 46 99 23 126 47 139 40 153 30 173 49 159 44 153 39 143 50 132 48 124 55 110 43 101 34 88 47 77 53 66 66Z" fill="#edf4f6"/>
-    <path d="M0 86 Q35 65 70 76 T143 78 T251 69 L260 91Z" fill="#486c7c"/>
-    <rect x="17" y="83" width="228" height="52" fill="url(#baikalWater)"/>
-    <g stroke="#c5e7ee" stroke-opacity=".62" stroke-linecap="round" fill="none">
-     <path d="M32 93 H72 M93 98 H146 M155 90 H217 M40 112 H88 M124 119 H173 M185 106 H236 M72 128 H110"/>
-    </g>
-    <path d="M0 101 Q30 81 59 91 Q80 100 101 105 L69 119 0 126Z" fill="#385e63"/>
-    <g><use href="#pine" transform="translate(24 67) scale(.8)"/><use href="#pine" transform="translate(42 72) scale(.65)"/><use href="#pine" transform="translate(59 80) scale(.55)"/><use href="#pine" transform="translate(75 90) scale(.4)"/></g>
-    <path d="M0 105 Q30 86 59 94 L86 102" fill="none" stroke="#d7e9ef" stroke-width="3"/>
-   </g>
-   <rect x="17" y="5" width="228" height="130" rx="14" fill="none" stroke="#d7e9f2" stroke-opacity=".55" stroke-width="1.5"/>
-   <g clip-path="url(#caspianClip)">
-    <rect x="475" y="5" width="228" height="130" fill="url(#caspianSky)"/>
-    <circle cx="655" cy="38" r="17" fill="#ffe2a3"/>
-    <path d="M464 83 L499 52 519 62 551 33 577 53 599 39 627 66 645 57 673 76 709 69 721 91Z" fill="#826d83"/>
-    <path d="M499 52 L519 62 551 33 577 53 561 49 552 42 537 55 521 68Z M578 54 L599 39 627 66 605 54 597 47Z" fill="#e1ccd2"/>
-    <path d="M471 83 Q516 69 552 75 T627 80 T711 72 L710 92Z" fill="#a58982"/>
-    <rect x="475" y="82" width="228" height="53" fill="url(#caspianWater)"/>
-    <path d="M640 86 H670 M630 93 H681 M638 101 H669" stroke="#ffe0a2" stroke-width="2" opacity=".8"/>
-    <g fill="none" stroke="#bce9e7" stroke-opacity=".7" stroke-linecap="round">
-     <path d="M491 93 H534 M549 101 H595 M494 116 H541 M569 122 H627 M653 113 H694"/>
-    </g>
-    <path d="M472 110 Q510 104 545 113 Q572 121 608 135 H470Z" fill="#d4ab83"/>
-    <path d="M472 107 Q510 101 545 111 Q578 121 607 133" fill="none" stroke="#e8d1b3" stroke-width="3"/>
-   </g>
-   <rect x="475" y="5" width="228" height="130" rx="14" fill="none" stroke="#f8dfc7" stroke-opacity=".55" stroke-width="1.5"/>
-   <text x="131" y="157" class="landscape-label">Байкал</text>
-   <text x="589" y="157" class="landscape-label">Каспийское море</text>
+   <g transform="translate(0 0)">
+ <rect x="17" y="5" width="228" height="161" rx="15" fill="url(#mapLand)" stroke="#9cbab8" stroke-opacity=".6"/>
+ <rect x="18" y="6" width="226" height="159" rx="14" fill="url(#mapGrid)"/>
+ <path d="M127.5 109.2 L126.8 104.9 L136.5 97.6 L140.4 91.5 L145.8 87.3 L153.6 76.9 L159.7 64.8 L171.7 41.3 L174.2 25.8 L179.9 20.0 L187.5 20.6 L183.3 42.8 L182.6 50.7 L179.4 62.3 L176.5 78.1 L174.8 84.2 L170.8 79.4 L163.7 89.7 L167.2 91.5 L166.5 97.0 L161.2 98.9 L156.1 109.2 L149.3 115.9 L140.8 120.8 L128.6 123.8 L118.9 132.3 L112.5 140.9 L103.5 148.2 L96.0 150.0 L86.7 148.8 L77.0 145.7 L74.5 141.5 L78.8 137.8 L88.5 137.8 L100.3 133.6 L107.8 125.0 L116.8 117.7 L121.8 114.7Z" fill="url(#mapWater)" stroke="#a9e3ed" stroke-width="1.5" stroke-linejoin="round"/>
+ <g fill="#d5e5da" font-family="system-ui,sans-serif" font-size="10"><text x="231" y="21" text-anchor="middle">С</text><path d="M231 25 l-4 9 4 -2 4 2Z" fill="#d5e5da"/></g>
+ <text x="131" y="187" class="landscape-label">Байкал</text>
+ </g>
+   <g transform="translate(458 0)">
+ <rect x="17" y="5" width="228" height="161" rx="15" fill="url(#mapLand)" stroke="#9cbab8" stroke-opacity=".6"/>
+ <rect x="18" y="6" width="226" height="159" rx="14" fill="url(#mapGrid)"/>
+ <path d="M95.6 50.2 L99.4 42.5 L106.1 33.5 L112.8 27.0 L118.6 21.9 L128.1 19.3 L140.6 18.0 L149.2 21.9 L153.0 29.6 L144.4 37.3 L138.7 41.2 L144.4 48.9 L153.0 50.2 L155.9 41.2 L161.6 43.8 L162.6 55.4 L154.9 61.8 L154.0 74.7 L159.7 81.1 L166.4 85.0 L162.6 92.7 L153.0 94.0 L150.2 101.7 L156.9 113.3 L163.6 118.5 L162.6 131.4 L152.1 141.7 L139.6 149.4 L130.0 152.0 L121.4 146.8 L115.7 134.0 L117.6 124.9 L123.3 114.6 L130.0 105.6 L124.3 101.7 L118.6 94.0 L112.8 85.0 L106.1 74.7 L103.2 64.4 L98.4 57.9Z" fill="url(#mapWater)" stroke="#a9e3ed" stroke-width="1.5" stroke-linejoin="round"/>
+ <g fill="#d5e5da" font-family="system-ui,sans-serif" font-size="10"><text x="231" y="21" text-anchor="middle">С</text><path d="M231 25 l-4 9 4 -2 4 2Z" fill="#d5e5da"/></g>
+ <text x="131" y="187" class="landscape-label">Каспийское море</text>
+ </g>
   </svg>
  </div>
  <figure class="friends" aria-label="Байкальская нерпа хлопает себя по животику между флагами Бурятии и Дагестана">
@@ -246,6 +238,8 @@ h1 span{color:#ff9cb2;font-style:italic}
    </g>
   </svg>
  </figure>
+ <p class="map-credit">Контуры схематичны. Байкал — Natural Earth.</p>
+ </div>
 </main>
 <script>
 (()=>{
@@ -285,7 +279,7 @@ h1 span{color:#ff9cb2;font-style:italic}
  function note(f,start,dur,vol){const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,start);g.gain.exponentialRampToValueAtTime(vol,start+.08);g.gain.exponentialRampToValueAtTime(.0001,start+dur);o.connect(g);g.connect(master);o.start(start);o.stop(start+dur+.03)}
  function phrase(){const chords=[[261.63,329.63,392],[220,261.63,329.63],[174.61,220,261.63],[196,246.94,293.66]],mel=[[523.25,392,440,523.25],[493.88,392,329.63,392],[440,349.23,329.63,261.63],[392,329.63,293.66,392]],now=ctx.currentTime;chords[step%4].forEach(f=>note(f,now,3.8,.012));mel[step%4].forEach((f,i)=>note(f,now+i*.78,1.05,.035));step++}
  async function beginMusic(){if(!ctx){const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)return;ctx=new Audio();master=ctx.createGain();master.gain.value=.42;master.connect(ctx.destination)}if(ctx.state==='suspended')await ctx.resume();if(!timer){phrase();timer=setInterval(phrase,3200)}}
- function reveal(){byId('welcome').hidden=true;const m=byId('message');m.hidden=false;m.classList.add('reveal');beginMusic().catch(()=>{byId('music').textContent='♫ Включить музыку'})}
+ function reveal(){byId('welcome').hidden=true;byId('after').hidden=false;const m=byId('message');m.hidden=false;m.classList.add('reveal');beginMusic().catch(()=>{byId('music').textContent='♫ Включить музыку'})}
  byId('open').addEventListener('click',reveal);byId('prompt').addEventListener('click',reveal);
  byId('music').addEventListener('click',async()=>{if(timer){clearInterval(timer);timer=null;master.gain.setTargetAtTime(.0001,ctx.currentTime,.08);byId('music').textContent='♫ Включить музыку'}else{if(master)master.gain.setTargetAtTime(.42,ctx.currentTime,.08);await beginMusic();byId('music').textContent='♫ Выключить музыку'}});
  function floatHeart(){if(motion.matches)return;const e=document.createElement('span');e.className='float';e.textContent=Math.random()>.4?'♥':'♡';e.style.left=Math.random()*100+'vw';e.style.fontSize=12+Math.random()*18+'px';e.style.animationDuration=8+Math.random()*8+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),17000)}
