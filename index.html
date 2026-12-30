@@ -3,12 +3,29 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#21101f">
-<title>Для Алины ❤️</title>
+<meta name="theme-color" content="#14213a">
+<title>С Новым годом, Алина ❤️</title>
 <style>
 *{box-sizing:border-box}
 :root{color-scheme:dark;--cream:#fff0ed;--pink:#ff87a4;--muted:#e2bac9}
-body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:24px 16px;color:var(--cream);font-family:Georgia,"Times New Roman",serif;background:radial-gradient(ellipse at 50% 28%,#62233f 0%,#35192e 42%,#180e1b 85%);overflow-x:hidden}
+body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:24px 16px;color:var(--cream);font-family:Georgia,"Times New Roman",serif;background:radial-gradient(ellipse at 50% 28%,#49304e 0%,#202c49 45%,#10192d 90%);overflow-x:hidden}
+.winter{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.winter svg{position:absolute;overflow:visible}
+.firework{width:clamp(90px,18vw,235px);aspect-ratio:1;opacity:0;animation:burst 4.8s ease-out infinite}
+.firework.one{top:5%;left:5%;color:#ffc86d}
+.firework.two{top:12%;right:5%;color:#ff88a9;animation-delay:1.6s}
+.firework.three{top:42%;left:13%;width:clamp(65px,11vw,150px);color:#92dcff;animation-delay:3.2s}
+@keyframes burst{0%,12%,100%{opacity:0;transform:scale(.3)}24%{opacity:.9;transform:scale(.85)}52%{opacity:.35;transform:scale(1.12)}65%{opacity:0;transform:scale(1.2)}}
+.tree-scene{bottom:-2%;left:1%;width:clamp(140px,23vw,300px);filter:drop-shadow(0 8px 18px #09112666)}
+.gift-scene{bottom:1%;right:2%;width:clamp(110px,19vw,250px);filter:drop-shadow(0 8px 15px #09112688)}
+.snow{position:absolute;top:-25px;color:#e3f5ff;pointer-events:none;animation:fall linear infinite;text-shadow:0 0 8px #d4efff99}
+@keyframes fall{to{transform:translate(var(--drift),110vh) rotate(220deg)}}
+.tree-light{animation:twinkle 1.8s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+.tree-light.alt{animation-delay:.9s}
+@keyframes twinkle{to{opacity:.4}}
+.holiday{font:600 12px/1.4 system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#ffd69a;margin:5px 0 9px}
+@media(max-width:850px){.tree-scene,.gift-scene{opacity:.85;width:clamp(75px,17vw,145px)}.firework.three{display:none}}
+@media(max-width:480px){.tree-scene,.gift-scene{bottom:0;width:85px;opacity:.65}.firework.one{left:-20px}.firework.two{right:-20px}.friends{margin-bottom:26px}}
 .glow{position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle at 50% 36%,#ff789b19,transparent 40%);animation:breathe 4s ease-in-out infinite alternate}
 @keyframes breathe{to{opacity:.45}}
 main{position:relative;z-index:1;width:min(100%,680px);text-align:center}
@@ -46,9 +63,56 @@ h1 span{color:#ff9cb2;font-style:italic}
 </style>
 </head>
 <body>
+<div class="winter" aria-hidden="true">
+ <svg width="0" height="0"><defs>
+  <g id="fireworkArt" fill="none" stroke="currentColor" stroke-linecap="round">
+   <g id="rays"></g>
+  </g>
+ </defs></svg>
+ <svg class="firework one" viewBox="0 0 200 200"><use href="#fireworkArt"/></svg>
+ <svg class="firework two" viewBox="0 0 200 200"><use href="#fireworkArt"/></svg>
+ <svg class="firework three" viewBox="0 0 200 200"><use href="#fireworkArt"/></svg>
+ <svg class="tree-scene" viewBox="0 0 260 320">
+  <defs>
+   <linearGradient id="fir" x2="1" y2="1"><stop stop-color="#348c78"/><stop offset="1" stop-color="#104c45"/></linearGradient>
+   <linearGradient id="snowcap" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#b8dce9"/></linearGradient>
+  </defs>
+  <ellipse cx="130" cy="301" rx="125" ry="17" fill="#b7d5e6" opacity=".8"/>
+  <rect x="119" y="248" width="22" height="48" rx="5" fill="#78503b"/>
+  <path d="M130 126 Q89 188 27 268 Q70 256 84 272 Q114 260 130 274 Q153 259 176 271 Q200 257 234 269 Q169 185 130 126Z" fill="url(#fir)" stroke="#408875" stroke-width="2"/>
+  <path d="M130 78 Q98 136 48 208 Q79 199 94 210 Q114 200 130 213 Q148 201 169 210 Q190 197 212 208 Q159 130 130 78Z" fill="url(#fir)" stroke="#408875" stroke-width="2"/>
+  <path d="M130 37 Q108 88 72 147 Q99 139 110 150 Q122 141 130 151 Q145 141 158 150 Q175 141 188 147 Q149 82 130 37Z" fill="url(#fir)" stroke="#408875" stroke-width="2"/>
+  <g fill="url(#snowcap)" opacity=".95">
+   <path d="M130 37 Q113 75 96 101 Q111 95 120 102 Q131 94 140 102 Q150 96 163 102 Q140 65 130 37Z"/>
+   <path d="M83 183 Q99 173 112 182 Q130 171 146 182 Q165 173 180 184 L188 194 Q170 188 154 196 Q132 187 113 196 Q95 188 73 196Z"/>
+   <path d="M54 239 Q75 229 94 240 Q114 229 132 241 Q155 230 178 240 Q198 230 210 241 L218 253 Q196 247 179 255 Q154 245 133 257 Q113 248 93 256 Q72 247 43 257Z"/>
+  </g>
+  <g fill="none" stroke="#e8b851" stroke-width="2.5" stroke-linecap="round">
+   <path d="M94 135 Q125 151 166 130 M69 199 Q131 221 194 193 M43 254 Q132 280 218 250"/>
+  </g>
+  <g class="tree-light" fill="#ffd46c"><circle cx="100" cy="137" r="4"/><circle cx="144" cy="141" r="4"/><circle cx="84" cy="205" r="5"/><circle cx="159" cy="210" r="5"/><circle cx="63" cy="259" r="5"/><circle cx="142" cy="267" r="5"/></g>
+  <g class="tree-light alt" fill="#ff7895"><circle cx="124" cy="117" r="4"/><circle cx="167" cy="135" r="4"/><circle cx="113" cy="211" r="5"/><circle cx="192" cy="201" r="5"/><circle cx="96" cy="264" r="5"/><circle cx="199" cy="258" r="5"/></g>
+  <path d="M130 4 L136 20 L153 21 L140 32 L145 49 L130 39 L115 49 L120 32 L107 21 L124 20Z" fill="#ffd579" stroke="#fff1b7" stroke-width="2"/>
+ </svg>
+ <svg class="gift-scene" viewBox="0 0 250 210">
+  <ellipse cx="127" cy="193" rx="116" ry="13" fill="#b7d5e6" opacity=".65"/>
+  <g transform="translate(82 38) rotate(7 58 76)">
+   <rect x="0" y="25" width="112" height="112" rx="7" fill="#b93658"/><rect x="0" y="25" width="112" height="17" fill="#932743"/>
+   <rect x="47" y="25" width="18" height="112" fill="#f3c268"/><rect x="-5" y="16" width="122" height="25" rx="5" fill="#e05270"/>
+   <rect x="47" y="16" width="18" height="25" fill="#ffd887"/>
+   <path d="M56 17 C12 18 14 -14 30 -9 Q48 -5 56 17 C66 -10 88 -18 98 -6 Q108 12 56 17Z" fill="none" stroke="#ffd887" stroke-width="7" stroke-linejoin="round"/>
+  </g>
+  <g transform="translate(10 111) rotate(-8 45 38)">
+   <rect x="0" y="12" width="92" height="64" rx="5" fill="#2b8a83"/><rect x="38" y="12" width="15" height="64" fill="#f8c56d"/>
+   <rect x="-4" y="5" width="100" height="18" rx="4" fill="#48a79d"/><rect x="38" y="5" width="15" height="18" fill="#f8c56d"/>
+   <path d="M45 6 C17 5 17 -16 29 -12 Q40 -10 45 6 C54 -13 71 -16 75 -7 Q78 4 45 6Z" fill="none" stroke="#f8c56d" stroke-width="5"/>
+  </g>
+ </svg>
+</div>
 <div class="glow"></div>
 <main>
  <section id="welcome" class="welcome">
+  <div class="holiday">С Новым годом</div>
   <div class="eyebrow">Привет</div>
   <button id="open" class="heart-button" type="button" aria-label="Нажми на меня, Алина">
    <svg class="heart-shape" viewBox="0 0 360 320" aria-hidden="true">
@@ -67,7 +131,7 @@ h1 span{color:#ff9cb2;font-style:italic}
  <section id="message" hidden>
   <div class="eyebrow">Для тебя, Алина</div>
   <h1>Алина, <span>я люблю тебя</span></h1>
-  <p class="subtitle">И очень рад, что ты есть в моей жизни.</p>
+  <p class="subtitle">С Новым годом! Пусть он принесёт нам ещё больше счастливых моментов.</p>
   <button class="music" id="music" type="button">♫ &nbsp; Выключить музыку</button>
  </section>
  <figure class="friends" aria-label="Байкальская нерпа хлопает себя по животику между флагами Бурятии и Дагестана">
@@ -132,6 +196,22 @@ h1 span{color:#ff9cb2;font-style:italic}
 (()=>{
  const motion=matchMedia('(prefers-reduced-motion: reduce)');
  const byId=id=>document.getElementById(id);
+ const winter=document.querySelector('.winter');
+ const rays=byId('rays');
+ for(let i=0;i<32;i++){
+   const a=i*Math.PI*2/32, inner=i%2?34:24, outer=i%2?78:91;
+   const line=document.createElementNS('http://www.w3.org/2000/svg','path');
+   line.setAttribute('d','M'+(100+Math.cos(a)*inner)+' '+(100+Math.sin(a)*inner)+' L'+(100+Math.cos(a)*outer)+' '+(100+Math.sin(a)*outer));
+   line.setAttribute('stroke-width',i%2?'1.8':'2.6');rays.appendChild(line);
+   const dot=document.createElementNS('http://www.w3.org/2000/svg','circle');
+   dot.setAttribute('cx',100+Math.cos(a)*(outer+6));dot.setAttribute('cy',100+Math.sin(a)*(outer+6));dot.setAttribute('r','2');dot.setAttribute('fill','currentColor');rays.appendChild(dot);
+ }
+ if(!motion.matches)for(let i=0;i<46;i++){
+   const flake=document.createElement('span');flake.className='snow';flake.textContent=i%6===0?'❄':'•';
+   flake.style.left=(i*37.7%100)+'%';flake.style.fontSize=(8+i%6*3)+'px';
+   flake.style.opacity=String(.28+(i%5)*.12);flake.style.animationDuration=(9+i%9*1.35)+'s';
+   flake.style.animationDelay=(-i*1.13)+'s';flake.style.setProperty('--drift',(i%2?35:-35)+'px');winter.appendChild(flake);
+ }
  function wave(x,t){const u=x/175;return u*(7*Math.sin(u*6.2-t*2.7)+3*Math.sin(u*10-t*2.1))}
  function flag(prefix,x,y,h,parts,t){
    const edge=(v,reverse=false)=>{let a=[];for(let i=0;i<=20;i++){let u=(reverse?20-i:i)/20,xx=u*175;a.push([x+xx,y+v*h+wave(xx,t)])}return a};
